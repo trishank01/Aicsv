@@ -32,7 +32,10 @@ app = FastAPI(title="AI Data Consultant API")
 # CORS Configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For demo purposes, allow all. In production, specify frontend URL.
+    allow_origins=[
+        "http://localhost:5173",
+        "https://aicsv-frontend.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
