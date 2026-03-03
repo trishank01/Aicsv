@@ -131,7 +131,7 @@ def generate_gemini_analysis(summary: Dict[str, Any]) -> Dict[str, Any]:
         print("🚀 Sending data to Gemini API for analysis...")
         
         response = client.models.generate_content(
-            model='gemini-flash-latest',
+            model='gemini-2.5-flash',
             contents=prompt
         )
         
@@ -143,7 +143,7 @@ def generate_gemini_analysis(summary: Dict[str, Any]) -> Dict[str, Any]:
         try:
             logger.info("Retrying Gemini request...")
             response = client.models.generate_content(
-                model='gemini-flash-latest',
+                model='gemini-2.5-flash',
                 contents=prompt
             )
             text_response = response.text.replace("```json", "").replace("```", "").strip()
